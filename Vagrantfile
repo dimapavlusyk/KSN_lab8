@@ -1,27 +1,32 @@
-# Лабораторна робота №8 — Vagrantfile
-# Заповніть файл відповідно до вашого варіанту (див. variant.txt і README.md).
 
 Vagrant.configure("2") do |config|
-  # TODO: вкажіть box свого варіанту (наприклад, "bento/ubuntu-22.04")
-  config.vm.box = "CHANGE_ME/box"
+  # Варіант 19 — Rocky Linux 9
+  config.vm.box = "generic/rocky9"
 
-  # TODO: задайте ім'я хоста (наприклад, "lab8-vm")
-  # config.vm.hostname = "lab8-vm"
+  # Назва віртуальної машини
+  config.vm.hostname = "lab8-rocky9"
 
-  # TODO: прокиньте порт 80 гостя на порт 8080 хоста
-  # config.vm.network "forwarded_port", guest: 80, host: 8080
+  # Порт 8080 на хості -> порт 80 у VM
+  config.vm.network "forwarded_port",
+    guest: 80, host: 8080, host_ip: "127.0.0.1"
 
+  # Спільна папка
   config.vm.synced_folder ".", "/vagrant"
 
-  # TODO: ресурси ВМ (щонайменше 1024 МБ ОЗУ та 1 CPU)
-  # config.vm.provider "virtualbox" do |vb|
-  #   vb.name   = "lab8-vm"
-  #   vb.memory = 1024
-  #   vb.cpus   = 1
-  # end
+  # Ресурси віртуальної машини
+  config.vm.provider "virtualbox" do |vb|
+    vb.name = "lab8-rocky9"
+    vb.memory = 1024
+    vb.cpus = 1
+  end
 
-  # TODO: provisioner, що встановлює вебсервер (nginx / apache2 / httpd)
-  # config.vm.provision "shell", inline: <<-SHELL
-  #   ...
-  # SHELL
+  # Автоматичне встановлення Nginx
+  config.vm.provision "shell", inline: <<-SHELL
+    dnf install -y nginx
+    systemctl enable --now nginx
+    if systemctl is-active --quiet firewalld; then
+      firewall-cmd --permanent --add-service=http
+      firewall-cmd --reload
+    fi
+  SHELL
 end
