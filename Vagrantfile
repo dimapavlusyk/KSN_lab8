@@ -7,8 +7,7 @@ Vagrant.configure("2") do |config|
   config.vm.hostname = "lab8-rocky9"
 
   # Порт 8080 на хості -> порт 80 у VM
-  config.vm.network "forwarded_port",
-    guest: 80, host: 8080, host_ip: "127.0.0.1"
+config.vm.network "forwarded_port", guest: 80, host: 8080, host_ip: "127.0.0.1"
 
   # Спільна папка
   config.vm.synced_folder ".", "/vagrant"
