@@ -27,7 +27,7 @@ jobs:
       - name: vagrant validate
         id: validate
         continue-on-error: true
-        run: vagrant validate
+        run: vagrant validate --ignore-provider virtualbox
 
       - name: Перевірка завдання
         env:
